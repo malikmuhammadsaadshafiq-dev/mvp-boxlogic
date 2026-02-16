@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #ffffff;
+  --bg-raised: #fafafa;
+  --bg-overlay: #f5f5f5;
+  --bg-hover: #f0f0f0;
+  --bg-active: #e5e5e5;
+  --text-primary: #0a0a0a;
+  --text-secondary: #525252;
+  --text-tertiary: #a3a3a3;
+  --border-default: #e5e5e5;
+  --border-strong: #0a0a0a;
+  --accent: #0a0a0a;
+  --accent-hover: #262626;
+  --color-error: #e5484d;
+  --color-warning: #f0a000;
+  --color-success: #30a46c;
+}
+
+.dark {
+  --bg-base: #0a0a0a;
+  --bg-raised: #141414;
+  --bg-overlay: #1a1a1a;
+  --bg-hover: #262626;
+  --bg-active: #333333;
+  --text-primary: #fafafa;
+  --text-secondary: #a3a3a3;
+  --text-tertiary: #737373;
+  --border-default: #262626;
+  --border-strong: #fafafa;
+  --accent: #fafafa;
+  --accent-hover: #ffffff;
+  --color-error: #ff6b6b;
+  --color-warning: #ffb347;
+  --color-success: #51cf66;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@layer base {
+  html { font-family: 'Inter', system-ui, sans-serif; }
+  body { @apply bg-bg-base text-text-primary; }
+  ::selection { background: oklch(from var(--accent) l c h / 0.25); }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+}
+
+@layer components {
+  .editorial h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  
+  .editorial .dropcap::first-letter {
+    initial-letter: 3;
+    font-weight: 700;
+    margin-right: 0.1em;
+    font-family: 'Instrument Serif', Georgia, serif;
+  }
+  
+  .card-mono {
+    @apply bg-bg-raised border-b-2 border-border-strong pb-6;
+  }
+  
+  .btn-primary {
+    @apply bg-accent text-white font-medium px-6 py-2 hover:bg-accent-hover transition-colors duration-150 text-sm h-9;
+  }
+  
+  .btn-secondary {
+    @apply border border-border-strong bg-transparent text-text-primary font-medium px-4 py-2 hover:bg-bg-hover transition-colors duration-150 text-sm h-9;
+  }
+  
+  .btn-ghost {
+    @apply text-text-secondary hover:text-text-primary transition-colors duration-150;
+  }
+  
+  .input-field {
+    @apply h-9 px-3 bg-transparent border border-border-default rounded-md text-sm text-text-primary placeholder:text-text-tertiary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 transition-all duration-150;
+  }
+  
+  .input-error {
+    @apply border-error focus:border-error focus:ring-error/15;
+  }
+  
+  .skeleton {
+    @apply animate-pulse bg-bg-hover rounded;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.toast-enter {
+  animation: toastEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes toastEnter {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
